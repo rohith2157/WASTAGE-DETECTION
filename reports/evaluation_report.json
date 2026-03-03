@@ -1,0 +1,163 @@
+{
+  "title": "Waste Classification Model - Evaluation Report",
+  "generated": "2026-01-29T12:31:54.155190",
+  "model": "MobileNetV2",
+  "test_samples": 742,
+  "overall_metrics": {
+    "accuracy": 0.9339622641509434,
+    "precision_macro": 0.9356586399310032,
+    "recall_macro": 0.9339622641509434,
+    "f1_macro": 0.9338963396501055
+  },
+  "per_class_metrics": {
+    "battery": {
+      "precision": 0.9545454545454546,
+      "recall": 0.9905660377358491,
+      "f1": 0.9722222222222222,
+      "support": 106
+    },
+    "biological": {
+      "precision": 0.9813084112149533,
+      "recall": 0.9905660377358491,
+      "f1": 0.9859154929577465,
+      "support": 106
+    },
+    "clothes": {
+      "precision": 1.0,
+      "recall": 0.9905660377358491,
+      "f1": 0.995260663507109,
+      "support": 106
+    },
+    "metal": {
+      "precision": 0.9565217391304348,
+      "recall": 0.8301886792452831,
+      "f1": 0.8888888888888888,
+      "support": 106
+    },
+    "paper": {
+      "precision": 0.9619047619047619,
+      "recall": 0.9528301886792453,
+      "f1": 0.957345971563981,
+      "support": 106
+    },
+    "plastic": {
+      "precision": 0.8518518518518519,
+      "recall": 0.8679245283018868,
+      "f1": 0.8598130841121495,
+      "support": 106
+    },
+    "white-glass": {
+      "precision": 0.8434782608695652,
+      "recall": 0.9150943396226415,
+      "f1": 0.8778280542986425,
+      "support": 106
+    }
+  },
+  "confusion_matrix": [
+    [
+      105,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      105,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      105,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      4,
+      0,
+      0,
+      88,
+      1,
+      5,
+      8
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      101,
+      4,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      2,
+      3,
+      92,
+      8
+    ],
+    [
+      0,
+      1,
+      0,
+      2,
+      0,
+      6,
+      97
+    ]
+  ],
+  "misclassifications": 49,
+  "threshold_experiments": [
+    {
+      "threshold": 0.5,
+      "accuracy": 0.9424657534246575,
+      "coverage": 0.9838274932614556,
+      "rejected": 0.016172506738544423
+    },
+    {
+      "threshold": 0.6,
+      "accuracy": 0.9524475524475524,
+      "coverage": 0.9636118598382749,
+      "rejected": 0.03638814016172509
+    },
+    {
+      "threshold": 0.7,
+      "accuracy": 0.9585714285714285,
+      "coverage": 0.9433962264150944,
+      "rejected": 0.05660377358490565
+    },
+    {
+      "threshold": 0.8,
+      "accuracy": 0.9661266568483063,
+      "coverage": 0.9150943396226415,
+      "rejected": 0.08490566037735847
+    },
+    {
+      "threshold": 0.9,
+      "accuracy": 0.9753086419753086,
+      "coverage": 0.8733153638814016,
+      "rejected": 0.12668463611859837
+    }
+  ],
+  "class_names": [
+    "battery",
+    "biological",
+    "clothes",
+    "metal",
+    "paper",
+    "plastic",
+    "white-glass"
+  ]
+}

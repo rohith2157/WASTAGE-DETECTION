@@ -1,0 +1,7 @@
+battery
+biological
+clothes
+metal
+paper
+plastic
+white-glass

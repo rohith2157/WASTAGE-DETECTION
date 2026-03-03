@@ -1,0 +1,24 @@
+# -- Datasets (too large for GitHub) --
+balanced_dataset/
+datasetip2/
+outsidedataset/
+preprocessed_dataset/
+processed_dataset/
+*.zip
+
+# -- Python --
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+
+# -- Virtual Environments --
+.venv/
+venv/
+env/
+
+# -- IDE and OS --
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

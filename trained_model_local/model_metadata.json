@@ -1,0 +1,19 @@
+{
+  "class_names": [
+    "battery",
+    "biological",
+    "clothes",
+    "metal",
+    "paper",
+    "plastic",
+    "white-glass"
+  ],
+  "input_size": [
+    224,
+    224,
+    3
+  ],
+  "test_accuracy": 0.9433962106704712,
+  "model_type": "MobileNetV2",
+  "created": "2026-01-25T23:21:01.806316"
+}

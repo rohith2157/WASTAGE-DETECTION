@@ -1,0 +1,7 @@
+battery:1.6197
+biological:1.5539
+clothes:0.2874
+metal:1.9903
+paper:1.4577
+plastic:1.7694
+white-glass:1.9749

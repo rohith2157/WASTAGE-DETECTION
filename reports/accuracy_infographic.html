@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waste Classification - Accuracy Results</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #1a1a3e 40%, #24243e 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 30px;
+        }
+
+        .title-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .title-section h1 {
+            font-size: 38px;
+            font-weight: 900;
+            background: linear-gradient(90deg, #00d2ff, #7b2ff7, #ff6fd8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+            letter-spacing: -1px;
+        }
+
+        .title-section .subtitle {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.45);
+        }
+
+        .main-content {
+            display: flex;
+            gap: 50px;
+            max-width: 1100px;
+            width: 100%;
+            align-items: flex-start;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Circular Gauge */
+        .gauge-section {
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .gauge-container {
+            position: relative;
+            width: 220px;
+            height: 220px;
+            margin: 0 auto 20px;
+        }
+
+        .gauge-bg {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.08);
+            stroke-width: 14;
+        }
+
+        .gauge-fill {
+            fill: none;
+            stroke: url(#gaugeGrad);
+            stroke-width: 14;
+            stroke-linecap: round;
+            stroke-dasharray: 628;
+            stroke-dashoffset: 41.4;
+            transform: rotate(-90deg);
+            transform-origin: center;
+            animation: fillGauge 2s ease-out;
+        }
+
+        @keyframes fillGauge {
+            from {
+                stroke-dashoffset: 628;
+            }
+
+            to {
+                stroke-dashoffset: 41.4;
+            }
+        }
+
+        .gauge-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        .gauge-value {
+            font-size: 44px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #00d2ff, #7b2ff7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+        }
+
+        .gauge-label {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.5);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-top: 6px;
+        }
+
+        .mini-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .mini-stat {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 12px 16px;
+            text-align: center;
+        }
+
+        .mini-stat-value {
+            font-size: 18px;
+            font-weight: 800;
+            color: #a0e8ff;
+        }
+
+        .mini-stat-label {
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.4);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 2px;
+        }
+
+        /* Bar Chart */
+        .bars-section {
+            flex: 1;
+            min-width: 400px;
+        }
+
+        .bars-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.7);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .bar-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 14px;
+            gap: 12px;
+        }
+
+        .bar-emoji {
+            font-size: 22px;
+            width: 30px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .bar-name {
+            width: 95px;
+            font-size: 13px;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.85);
+            flex-shrink: 0;
+            text-align: right;
+        }
+
+        .bar-track {
+            flex: 1;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            padding-left: 14px;
+            font-size: 13px;
+            font-weight: 800;
+            color: rgba(255, 255, 255, 0.95);
+            animation: growBar 1.5s ease-out;
+            position: relative;
+        }
+
+        @keyframes growBar {
+            from {
+                width: 0% !important;
+            }
+        }
+
+        .bar-fill.excellent {
+            background: linear-gradient(90deg, #00b894, #00cec9);
+        }
+
+        .bar-fill.very-good {
+            background: linear-gradient(90deg, #00cec9, #55efc4);
+        }
+
+        .bar-fill.good {
+            background: linear-gradient(90deg, #fdcb6e, #e17055);
+        }
+
+        .bar-fill.needs-work {
+            background: linear-gradient(90deg, #f39c12, #e74c3c);
+        }
+
+        .bar-value {
+            position: absolute;
+            right: 12px;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .bar-status {
+            width: 60px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            flex-shrink: 0;
+        }
+
+        .bar-status.s-excellent {
+            color: #00cec9;
+        }
+
+        .bar-status.s-very-good {
+            color: #55efc4;
+        }
+
+        .bar-status.s-good {
+            color: #fdcb6e;
+        }
+
+        .bar-status.s-needs-work {
+            color: #e17055;
+        }
+
+        /* Bottom Metrics */
+        .bottom-metrics {
+            margin-top: 40px;
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 1100px;
+        }
+
+        .metric-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 20px 28px;
+            text-align: center;
+            min-width: 150px;
+        }
+
+        .metric-card-value {
+            font-size: 26px;
+            font-weight: 900;
+            color: #fff;
+        }
+
+        .metric-card-label {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.4);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.3);
+            text-align: center;
+        }
+
+        .confusion-hint {
+            margin-top: 30px;
+            max-width: 1100px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 24px 30px;
+        }
+
+        .confusion-hint h3 {
+            font-size: 14px;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .confusion-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.55);
+        }
+
+        .confusion-arrow {
+            color: #e17055;
+            font-weight: 800;
+        }
+
+        .confusion-count {
+            background: rgba(231, 76, 60, 0.2);
+            color: #e17055;
+            padding: 2px 10px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body>
+
+    <svg width="0" height="0">
+        <defs>
+            <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#00d2ff" />
+                <stop offset="50%" style="stop-color:#7b2ff7" />
+                <stop offset="100%" style="stop-color:#ff6fd8" />
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <div class="title-section">
+        <h1>📊 Model Accuracy Results</h1>
+        <div class="subtitle">Waste Classification Model Performance on 742 Test Images</div>
+    </div>
+
+    <div class="main-content">
+        <!-- Left: Gauge -->
+        <div class="gauge-section">
+            <div class="gauge-container">
+                <svg width="220" height="220" viewBox="0 0 220 220">
+                    <circle class="gauge-bg" cx="110" cy="110" r="100" />
+                    <circle class="gauge-fill" cx="110" cy="110" r="100" />
+                </svg>
+                <div class="gauge-text">
+                    <div class="gauge-value">93.4%</div>
+                    <div class="gauge-label">Accuracy</div>
+                </div>
+            </div>
+
+            <div class="mini-stats">
+                <div class="mini-stat">
+                    <div class="mini-stat-value">93.57%</div>
+                    <div class="mini-stat-label">Precision</div>
+                </div>
+                <div class="mini-stat">
+                    <div class="mini-stat-value">93.40%</div>
+                    <div class="mini-stat-label">Recall</div>
+                </div>
+                <div class="mini-stat">
+                    <div class="mini-stat-value">93.39%</div>
+                    <div class="mini-stat-label">F1-Score</div>
+                </div>
+                <div class="mini-stat">
+                    <div class="mini-stat-value">49</div>
+                    <div class="mini-stat-label">Misclassified</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Bar Chart -->
+        <div class="bars-section">
+            <div class="bars-title">Per-Class F1 Score</div>
+
+            <div class="bar-row">
+                <span class="bar-emoji">👕</span>
+                <span class="bar-name">Clothes</span>
+                <div class="bar-track">
+                    <div class="bar-fill excellent" style="width: 99.5%">
+                        <span class="bar-value">99.5%</span>
+                    </div>
+                </div>
+                <span class="bar-status s-excellent">Excellent</span>
+            </div>
+
+            <div class="bar-row">
+                <span class="bar-emoji">🍂</span>
+                <span class="bar-name">Biological</span>
+                <div class="bar-track">
+                    <div class="bar-fill excellent" style="width: 98.6%">
+                        <span class="bar-value">98.6%</span>
+                    </div>
+                </div>
+                <span class="bar-status s-excellent">Excellent</span>
+            </div>
+
+            <div class="bar-row">
+                <span class="bar-emoji">🔋</span>
+                <span class="bar-name">Battery</span>
+                <div class="bar-track">
+                    <div class="bar-fill excellent" style="width: 97.2%">
+                        <span class="bar-value">97.2%</span>
+                    </div>
+                </div>
+                <span class="bar-status s-excellent">Excellent</span>
+            </div>
+
+            <div class="bar-row">
+                <span class="bar-emoji">📄</span>
+                <span class="bar-name">Paper</span>
+                <div class="bar-track">
+                    <div class="bar-fill very-good" style="width: 95.7%">
+                        <span class="bar-value">95.7%</span>
+                    </div>
+                </div>
+                <span class="bar-status s-very-good">Very Good</span>
+            </div>
+
+            <div class="bar-row">
+                <span class="bar-emoji">🔩</span>
+                <span class="bar-name">Metal</span>
+                <div class="bar-track">
+                    <div class="bar-fill good" style="width: 88.9%">
+                        <span class="bar-value">88.9%</span>
+                    </div>
+                </div>
+                <span class="bar-status s-good">Good</span>
+            </div>
+
+            <div class="bar-row">
+                <span class="bar-emoji">🍾</span>
+                <span class="bar-name">White-Glass</span>
+                <div class="bar-track">
+                    <div class="bar-fill good" style="width: 87.8%">
+                        <span class="bar-value">87.8%</span>
+                    </div>
+                </div>
+                <span class="bar-status s-good">Good</span>
+            </div>
+
+            <div class="bar-row">
+                <span class="bar-emoji">🥤</span>
+                <span class="bar-name">Plastic</span>
+                <div class="bar-track">
+                    <div class="bar-fill needs-work" style="width: 86.0%">
+                        <span class="bar-value">86.0%</span>
+                    </div>
+                </div>
+                <span class="bar-status s-needs-work">Improve</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confusion Patterns -->
+    <div class="confusion-hint">
+        <h3>🔍 Top Misclassification Patterns</h3>
+        <div class="confusion-row">
+            <span>🔩 Metal</span>
+            <span class="confusion-arrow">→</span>
+            <span>🍾 White-Glass</span>
+            <span class="confusion-count">8 errors</span>
+            <span>— Shiny metallic surfaces look like glass</span>
+        </div>
+        <div class="confusion-row">
+            <span>🥤 Plastic</span>
+            <span class="confusion-arrow">→</span>
+            <span>🍾 White-Glass</span>
+            <span class="confusion-count">8 errors</span>
+            <span>— Transparent plastics confused with glass</span>
+        </div>
+        <div class="confusion-row">
+            <span>🍾 White-Glass</span>
+            <span class="confusion-arrow">→</span>
+            <span>🥤 Plastic</span>
+            <span class="confusion-count">6 errors</span>
+            <span>— Clear glass bottles look like plastic</span>
+        </div>
+        <div class="confusion-row">
+            <span>🔩 Metal</span>
+            <span class="confusion-arrow">→</span>
+            <span>🥤 Plastic</span>
+            <span class="confusion-count">5 errors</span>
+            <span>— Painted cans confused with containers</span>
+        </div>
+    </div>
+
+    <!-- Bottom Metrics -->
+    <div class="bottom-metrics">
+        <div class="metric-card">
+            <div class="metric-card-value">🧠</div>
+            <div class="metric-card-label">MobileNetV2</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-card-value">4,900</div>
+            <div class="metric-card-label">Total Images</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-card-value">742</div>
+            <div class="metric-card-label">Test Images</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-card-value">10 MB</div>
+            <div class="metric-card-label">TFLite Model</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-card-value">30+</div>
+            <div class="metric-card-label">FPS Real-time</div>
+        </div>
+    </div>
+
+    <div class="footer">
+        Model: MobileNetV2 (Transfer Learning) | Framework: TensorFlow/Keras | Input: 224×224×3
+    </div>
+
+</body>
+
+</html>
