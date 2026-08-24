@@ -14,10 +14,11 @@ import tkinter as tk
 from tkinter import filedialog, messagebox, simpledialog
 
 # ── Config ──
-TFLITE_MODEL = "trained_model_local/waste_classifier.tflite"
-LABELS_FILE = "trained_model_local/labels.txt"
-DETECTION_FOLDER = "detection"
-FEEDBACK_FILE = "feedback_log.json"
+PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+TFLITE_MODEL = os.path.join(PROJECT_ROOT, "trained_model_local", "waste_classifier.tflite")
+LABELS_FILE = os.path.join(PROJECT_ROOT, "trained_model_local", "labels.txt")
+DETECTION_FOLDER = os.path.join(PROJECT_ROOT, "detection")
+FEEDBACK_FILE = os.path.join(PROJECT_ROOT, "feedback_log.json")
 IMG_SIZE = 224
 
 CLASSES_META = {
